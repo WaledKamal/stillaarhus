@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StillAarhus — Hidden Quiet Study Spots &amp; Calm Focus in Aarhus</title>
+  <meta name="description" content="Escape loud dorms and full libraries. Discover three hidden, budget-friendly study spots in Aarhus — Folkestedet, LYNfabrikken, and Løve's — plus a built-in Calm Focus Studio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Primary Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="index.html">StillAarhus</a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a class="nav-link is-active" href="index.html" aria-current="page">Hidden Spots</a>
+        <a class="nav-link" href="lynfabrikken.html">LYNfabrikken</a>
+        <a class="nav-link" href="folkestedet.html">Folkestedet</a>
+        <a class="nav-link" href="loves.html">Løve's</a>
+        <a class="btn btn--primary btn--nav" href="#calm-studio">Calm Studio</a>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="menu-open-btn" aria-expanded="false" aria-controls="mobile-drawer">
+        Menu
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer__panel" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+      <div class="mobile-drawer__header">
+        <a class="brand-logo" href="index.html">StillAarhus</a>
+        <button type="button" class="menu-close" id="menu-close-btn" aria-label="Close navigation menu">
+          Close <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <nav class="mobile-drawer__nav" aria-label="Mobile menu links">
+        <a class="drawer-link is-active" href="index.html" aria-current="page">
+          <span class="drawer-link__title">Hidden Spots</span>
+          <span class="drawer-link__sub">Frontpage &amp; Spot Filter</span>
+        </a>
+        <a class="drawer-link" href="folkestedet.html">
+          <span class="drawer-link__title">Folkestedet</span>
+          <span class="drawer-link__sub">0 DKK &middot; Riverfront Oasis</span>
+        </a>
+        <a class="drawer-link" href="lynfabrikken.html">
+          <span class="drawer-link__title">LYNfabrikken</span>
+          <span class="drawer-link__sub">Budget &middot; Creative Rooftop Loft</span>
+        </a>
+        <a class="drawer-link" href="loves.html">
+          <span class="drawer-link__title">Løve's Bog- og Vincafé</span>
+          <span class="drawer-link__sub">Cozy &middot; Literary Bookshop Café</span>
+        </a>
+        <a class="drawer-link" href="#calm-studio">
+          <span class="drawer-link__title">Calm Focus Studio</span>
+          <span class="drawer-link__sub">4-4-4-4 Breathing, Timer &amp; Rain Audio</span>
+        </a>
+      </nav>
+
+      <div class="mobile-drawer__footer">
+        <a class="btn btn--primary btn--full" href="#calm-studio" data-drawer-close>Start 2-Min Stress Reset</a>
+        <p class="mobile-drawer__note">StillAarhus &middot; Quiet Study Guide for Students in Aarhus</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Section 1: Split Editorial Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">AARHUS HIDDEN STUDY SANCTUARIES</p>
+          <h1 id="hero-heading">Calm your mind. Find your quiet corner in Aarhus.</h1>
+          <p class="hero-lead">
+            Escape loud dorm kitchens, full libraries, and pricey cafés. Discover three warm, low-cost study oases &mdash; and calm your mind before you begin.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#hidden-spots">Explore Hidden Spots</a>
+            <a class="btn btn--outline" href="#calm-studio" id="hero-reset-link">2-Min Stress Reset</a>
+          </div>
+        </div>
+
+        <figure class="media-card hero-media">
+          <picture>
+            <source media="(min-width: 768px)" srcset="images/hero-desktop.jpg">
+            <img src="images/hero-mobile.jpg" alt="Warm wooden study table with open notebook, ceramic coffee mug, and green plant beside a bright winter window" width="1200" height="675">
+          </picture>
+          <figcaption>Natural daylight on a quiet study table &middot; Visual: StillAarhus</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Hidden Spots Filter & Cards -->
+    <section class="section" id="hidden-spots" aria-labelledby="spots-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="spots-heading">Hidden Spots</h2>
+          <p class="filter-status" id="filter-status" aria-live="polite">Showing 3 of 3 hidden study spots</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter study spots by needs">
+          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">All Spots</button>
+          <button type="button" class="filter-chip" data-filter="free" aria-pressed="false">Free (0 DKK)</button>
+          <button type="button" class="filter-chip" data-filter="outlets" aria-pressed="false">Guaranteed Outlets</button>
+          <button type="button" class="filter-chip" data-filter="big-tables" aria-pressed="false">Big Tables</button>
+          <button type="button" class="filter-chip" data-filter="laptop-friendly" aria-pressed="false">Laptop-Friendly 3h+</button>
+          <button type="button" class="filter-chip" data-filter="hidden" aria-pressed="false">Hidden from Crowds</button>
+        </div>
+
+        <div class="spots-grid" id="spots-grid">
+          <!-- Spot Card 1: Folkestedet -->
+          <article class="spot-card" data-spot="folkestedet" data-tags="free outlets big-tables laptop-friendly hidden">
+            <div class="spot-card__media">
+              <img src="images/folkestedet-desktop.jpg" alt="Sunlit wooden study table in Room 0.6 at Folkestedet with warm natural window light" width="1200" height="675">
+            </div>
+            <div class="spot-card__body">
+              <p class="spot-card__tag">0 DKK &middot; Free Oasis</p>
+              <h3>Folkestedet</h3>
+              <p class="spot-card__meta">Noise 2/5 &middot; Public Wi-Fi &middot; Quiet 09:00&ndash;12:00</p>
+              <a class="btn btn--card" href="folkestedet.html">Explore Folkestedet</a>
+            </div>
+          </article>
+
+          <!-- Spot Card 2: LYNfabrikken -->
+          <article class="spot-card" data-spot="lynfabrikken" data-tags="outlets big-tables laptop-friendly">
+            <div class="spot-card__media">
+              <img src="images/lynfabrikken-desktop.jpg" alt="Bright converted factory loft with long shared tables and industrial windows at LYNfabrikken" width="1200" height="675">
+            </div>
+            <div class="spot-card__body">
+              <p class="spot-card__tag">Budget &middot; Rooftop Loft</p>
+              <h3>LYNfabrikken</h3>
+              <p class="spot-card__meta">Noise 3/5 &middot; Free Wi-Fi &middot; Quiet 09:00&ndash;11:30</p>
+              <a class="btn btn--card" href="lynfabrikken.html">Explore LYNfabrikken</a>
+            </div>
+          </article>
+
+          <!-- Spot Card 3: Løve's Bog- og Vincafé -->
+          <article class="spot-card" data-spot="loves" data-tags="hidden">
+            <div class="spot-card__media">
+              <img src="images/loves-desktop.jpg" alt="Cozy wooden bookshelves, warm lighting, and vintage reading tables inside Løve's Bog- og Vincafé" width="1200" height="675">
+            </div>
+            <div class="spot-card__body">
+              <p class="spot-card__tag">Cozy &middot; Bookshop Café</p>
+              <h3>Løve's Bog- og Vincafé</h3>
+              <p class="spot-card__meta">Noise 2/5 &middot; Warm Lighting &middot; Quiet 10:00&ndash;13:00</p>
+              <a class="btn btn--card" href="loves.html">Explore Løve's</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Empty State Fallback (Notification Design) -->
+        <div class="empty-state" id="spots-empty" hidden>
+          <p>No spots match that filter right now.</p>
+          <button type="button" class="btn btn--outline" id="reset-filter-btn">Show All Spots</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Calm Focus Studio (Interactive OOP JS Feature) -->
+    <section class="section" id="calm-studio" aria-labelledby="studio-heading">
+      <div class="container">
+        <div class="studio-shell">
+          <div class="studio-header">
+            <h2 id="studio-heading">Calm Focus Studio</h2>
+            <p class="studio-context-pill" id="studio-spot-badge" hidden></p>
+          </div>
+
+          <div class="studio-grid">
+            <!-- Left Module: 2-Min 4-4-4-4 Box Breathing Reset -->
+            <div class="studio-panel studio-panel--breath">
+              <h3>2-Min Stress Reset</h3>
+
+              <div class="breathing-stage">
+                <div class="breathing-ring" id="breathing-ring">
+                  <div class="breathing-ring__mid">
+                    <div class="breathing-ring__inner">
+                      <span class="breathing-phase" id="breathing-phase">Inhale &middot; 4s</span>
+                      <span class="breathing-timer" id="breathing-countdown">2:00</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="breathing-caption">4-4-4-4 Box Breathing</p>
+                <p class="breathing-feedback" id="breathing-feedback" aria-live="polite"></p>
+              </div>
+
+              <div class="breathing-controls">
+                <button type="button" class="btn btn--primary" id="breathing-toggle-btn">Start Breathing</button>
+                <button type="button" class="btn btn--outline" id="breathing-reset-btn" hidden>Reset</button>
+              </div>
+            </div>
+
+            <!-- Right Module: Focus Session Timer, Ambient Audio & Top 3 Tasks -->
+            <div class="studio-panel studio-panel--timer">
+              <h3>Focus Session Timer</h3>
+
+              <div class="mode-tabs" role="group" aria-label="Focus session duration">
+                <button type="button" class="mode-tab is-active" aria-pressed="true" data-minutes="25">25m Sprint</button>
+                <button type="button" class="mode-tab" aria-pressed="false" data-minutes="45">45m Deep Focus</button>
+                <button type="button" class="mode-tab" aria-pressed="false" data-minutes="5">5m Break</button>
+              </div>
+
+              <div class="timer-readout" id="timer-display" role="timer" aria-label="Remaining session time">25:00</div>
+              <p class="timer-notice" id="timer-notice" aria-live="polite"></p>
+
+              <div class="timer-controls">
+                <button type="button" class="btn btn--primary" id="timer-start-btn">Start</button>
+                <button type="button" class="btn btn--outline" id="timer-pause-btn">Pause</button>
+                <button type="button" class="btn btn--outline" id="timer-reset-btn">Reset</button>
+              </div>
+
+              <div class="audio-bar" role="group" aria-label="Calm ambient soundscape">
+                <button type="button" class="audio-pill is-active" data-sound="off" aria-pressed="true">Off</button>
+                <button type="button" class="audio-pill" data-sound="rain" aria-pressed="false">Soft Rain</button>
+                <button type="button" class="audio-pill" data-sound="brown" aria-pressed="false">Brown Noise</button>
+                <span class="audio-status" id="audio-status" aria-live="polite"></span>
+              </div>
+
+              <div class="tasks-block">
+                <div class="tasks-block__head">
+                  <h4>Top 3 Session Tasks</h4>
+                  <span class="tasks-count" id="tasks-count">2 / 3</span>
+                </div>
+
+                <ul class="task-list" id="task-list"></ul>
+
+                <div class="task-input-row">
+                  <label class="sr-only" for="task-input">Add a session task</label>
+                  <input class="text-input" type="text" id="task-input" placeholder="Add a session task" maxlength="80">
+                  <button type="button" class="btn btn--outline btn--compact" id="add-task-btn">Add</button>
+                </div>
+                <p class="task-feedback" id="task-feedback" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Editorial Calm Guide (Attention Restoration Theory — Kaplan, 1995) -->
+    <section class="section" id="calm-guide" aria-labelledby="guide-heading">
+      <div class="container">
+        <h2 id="guide-heading">Why Quiet Spaces Restore Focus</h2>
+        <div class="guide-grid">
+          <article class="guide-card">
+            <p class="guide-card__num">01</p>
+            <h3>Leave the Dorm</h3>
+            <p>
+              Shared kitchens and crowded dorm hallways blur rest with exam deadlines. Stepping into a peaceful environment gives your tired directed attention space to recover (Kaplan, 1995).
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <p class="guide-card__num">02</p>
+            <h3>Reset Your Nervous System</h3>
+            <p>
+              Before opening thick textbooks, step away from distracting screens for two minutes. Drop your shoulders and follow a steady 4-4-4-4 box-breathing rhythm to quiet exam stress.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <p class="guide-card__num">03</p>
+            <h3>Work in Calm Sprints</h3>
+            <p>
+              Break overwhelming study syllabi into three manageable priorities. Pair one focused 25-minute timer with gentle ambient audio, then take a five-minute screen-free break.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Validated "Share a Quiet Study Tip" Form -->
+    <section class="section section--last" id="share-tip" aria-labelledby="tip-heading">
+      <div class="container">
+        <div class="form-shell">
+          <h2 id="tip-heading">Share a Quiet Study Tip</h2>
+          <p class="form-intro">Know a quiet corner, good outlet wall, or calm ritual in Aarhus? Share it with fellow students.</p>
+
+          <form class="tip-form" id="tip-form" novalidate>
+            <div class="form-field">
+              <label for="tip-spot">Spot</label>
+              <select class="select-input" id="tip-spot" name="spot" required>
+                <option value="">Select a study spot</option>
+                <option value="Folkestedet">Folkestedet</option>
+                <option value="LYNfabrikken">LYNfabrikken</option>
+                <option value="Løve's Bog- og Vincafé">Løve's Bog- og Vincafé</option>
+                <option value="Other quiet spot in Aarhus">Other quiet spot in Aarhus</option>
+              </select>
+              <p class="field-error" id="tip-spot-error" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="tip-text">Tip</label>
+              <textarea class="textarea-input" id="tip-text" name="tip" rows="4" required minlength="10" maxlength="280" placeholder="What makes it a good study spot?"></textarea>
+              <p class="field-error" id="tip-text-error" aria-live="polite"></p>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn--primary">Submit</button>
+              <p class="form-status" id="tip-form-status" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <div class="submitted-tips" id="submitted-tips" hidden>
+            <h3>Recent Student Tips</h3>
+            <ul class="submitted-tips__list" id="submitted-tips-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">StillAarhus</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="#hidden-spots">Hidden Spots</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="lynfabrikken.html">LYNfabrikken</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="folkestedet.html">Folkestedet</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="loves.html">Løve's</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="#calm-studio">Calm Studio</a>
+        <span aria-hidden="true">&middot;</span>
+        <span>BAAA Exam Project</span>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
