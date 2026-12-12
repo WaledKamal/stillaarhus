@@ -594,13 +594,39 @@ h4 {
   font-family: var(--font-display);
   font-size: 1.3rem;
   font-weight: 700;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.25rem;
+}
+
+.spot-card__location {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  margin-bottom: 0.25rem;
 }
 
 .spot-card__meta {
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   color: var(--ink-secondary);
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.85rem;
+}
+
+.spot-badges {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.15rem;
+}
+
+.spot-badges li {
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-warm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
 }
 
 .empty-state {
@@ -832,12 +858,16 @@ h4 {
   padding-inline: 0.5rem;
 }
 
+.audio-section {
+  margin-bottom: 1.15rem;
+}
+
 .audio-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.65rem;
 }
 
 .audio-pill {
@@ -864,7 +894,39 @@ h4 {
   font-weight: 600;
 }
 
+.audio-volume-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.75rem;
+  background-color: var(--surface-sand);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+}
+
+.audio-volume-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.volume-slider {
+  flex: 1 1 110px;
+  min-height: 32px;
+  accent-color: var(--accent-pine);
+  cursor: pointer;
+}
+
+.audio-headphones-cue {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
 .audio-status {
+  min-height: 1.2rem;
+  margin-top: 0.35rem;
   font-size: 0.8125rem;
   color: var(--ink-secondary);
 }
@@ -879,7 +941,14 @@ h4 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.75rem;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.tasks-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
 }
 
 .tasks-block h4 {
@@ -890,6 +959,27 @@ h4 {
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--ink-secondary);
+}
+
+.tasks-clear-btn {
+  background: transparent;
+  border: none;
+  padding: 0.25rem 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--accent-pine);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.tasks-clear-btn:hover {
+  color: var(--accent-pine-hover);
+}
+
+.tasks-empty-hint {
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
+  margin-bottom: 0.75rem;
 }
 
 .task-list {

@@ -150,14 +150,25 @@ class AmbientSoundEngine {
   #activeSource = null;
   #activeGain = null;
   #currentMode = 'off';
+  #volume = 0.55;
   #pills;
+  #volumeSlider;
   #statusEl;
 
   constructor() {
     this.#pills = document.querySelectorAll('.audio-pill');
+    this.#volumeSlider = document.getElementById('audio-volume');
     this.#statusEl = document.getElementById('audio-status');
 
     if (!this.#pills.length) return;
+
+    if (this.#volumeSlider) {
+      this.#volume = Number(this.#volumeSlider.value) / 100;
+      this.#volumeSlider.addEventListener('input', () => {
+        this.#volume = Number(this.#volumeSlider.value) / 100;
+        this.#applyVolume();
+      });
+    }
 
     this.#pills.forEach((pill) => {
       pill.addEventListener('click', () => {
@@ -165,6 +176,22 @@ class AmbientSoundEngine {
         this.setMode(mode);
       });
     });
+  }
+
+  #targetGainForMode(mode) {
+    // Scale comfortable max gain per texture so rain and brown noise feel evenly calm
+    const baseMax = mode === 'brown' ? 0.28 : 0.20;
+    return Math.max(0.0001, baseMax * this.#volume);
+  }
+
+  #applyVolume() {
+    if (!this.#activeGain || !this.#audioCtx) return;
+    try {
+      const target = this.#targetGainForMode(this.#currentMode);
+      this.#activeGain.gain.setTargetAtTime(target, this.#audioCtx.currentTime, 0.08);
+    } catch (_error) {
+      // Ignore gain update errors silently
+    }
   }
 
   setMode(mode) {
@@ -234,8 +261,9 @@ class AmbientSoundEngine {
       filter.Q.value = mode === 'brown' ? 0.7 : 0.45;
 
       const gainNode = this.#audioCtx.createGain();
-      gainNode.gain.setValueAtTime(0.001, this.#audioCtx.currentTime);
-      gainNode.gain.exponentialRampToValueAtTime(mode === 'brown' ? 0.18 : 0.12, this.#audioCtx.currentTime + 0.6);
+      const targetGain = this.#targetGainForMode(mode);
+      gainNode.gain.setValueAtTime(0.0001, this.#audioCtx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(targetGain, this.#audioCtx.currentTime + 0.5);
 
       source.connect(filter);
       filter.connect(gainNode);
@@ -462,6 +490,8 @@ class FocusSessionManager {
   #taskListEl;
   #taskInput;
   #addTaskBtn;
+  #clearTasksBtn;
+  #emptyHintEl;
   #tasksCountEl;
   #taskFeedbackEl;
 
@@ -483,6 +513,8 @@ class FocusSessionManager {
     this.#taskListEl = document.getElementById('task-list');
     this.#taskInput = document.getElementById('task-input');
     this.#addTaskBtn = document.getElementById('add-task-btn');
+    this.#clearTasksBtn = document.getElementById('clear-tasks-btn');
+    this.#emptyHintEl = document.getElementById('tasks-empty-hint');
     this.#tasksCountEl = document.getElementById('tasks-count');
     this.#taskFeedbackEl = document.getElementById('task-feedback');
 
@@ -624,6 +656,15 @@ class FocusSessionManager {
         this.#handleAddTask();
       }
     });
+
+    if (this.#clearTasksBtn) {
+      this.#clearTasksBtn.addEventListener('click', () => {
+        this.#tasks = [];
+        this.#saveTasks();
+        this.#renderTasks();
+        this.#setTaskFeedback('Task list cleared.', false);
+      });
+    }
   }
 
   #handleAddTask() {
@@ -636,7 +677,7 @@ class FocusSessionManager {
     }
 
     if (this.#tasks.length >= FocusSessionManager.#MAX_TASKS) {
-      this.#setTaskFeedback('Keep focus calm: remove or finish one of your top 3 tasks first.', true);
+      this.#setTaskFeedback('Limit reached (3 / 3): finishing or removing one task keeps exam focus calm.', true);
       return;
     }
 
@@ -649,7 +690,12 @@ class FocusSessionManager {
     this.#taskInput.value = '';
     this.#saveTasks();
     this.#renderTasks();
-    this.#setTaskFeedback('Task added to your calm session.', false);
+
+    if (this.#tasks.length === FocusSessionManager.#MAX_TASKS) {
+      this.#setTaskFeedback('3 / 3 priorities set — keeping it to three helps prevent study overwhelm.', false);
+    } else {
+      this.#setTaskFeedback('Task saved for your calm session.', false);
+    }
   }
 
   #toggleTask(id) {
@@ -680,10 +726,8 @@ class FocusSessionManager {
       // Storage blocked or corrupted: fall back gracefully to starter tasks
     }
 
-    return [
-      { id: 'starter-1', text: 'Review lecture notes', done: false },
-      { id: 'starter-2', text: 'Outline the next chapter', done: false }
-    ];
+    // Start clean (0 / 3) per Think-Aloud feedback (Participant 3) so users see all 3 slots open
+    return [];
   }
 
   #saveTasks() {
@@ -730,6 +774,14 @@ class FocusSessionManager {
     if (this.#tasksCountEl) {
       this.#tasksCountEl.textContent = `${this.#tasks.length} / ${FocusSessionManager.#MAX_TASKS}`;
     }
+
+    if (this.#emptyHintEl) {
+      this.#emptyHintEl.hidden = this.#tasks.length > 0;
+    }
+
+    if (this.#clearTasksBtn) {
+      this.#clearTasksBtn.hidden = this.#tasks.length === 0;
+    }
   }
 
   #setTaskFeedback(message, isWarning) {
@@ -744,9 +796,13 @@ class FocusSessionManager {
    ========================================================================== */
 class QuietTipForm {
   static #STORAGE_KEY = 'stillaarhus_student_tips_v1';
+  static #OTHER_OPTION = 'Other quiet spot in Aarhus';
 
   #form;
   #spotInput;
+  #customSpotField;
+  #customSpotInput;
+  #customSpotError;
   #tipInput;
   #spotError;
   #tipError;
@@ -758,6 +814,9 @@ class QuietTipForm {
   constructor() {
     this.#form = document.getElementById('tip-form');
     this.#spotInput = document.getElementById('tip-spot');
+    this.#customSpotField = document.getElementById('custom-spot-field');
+    this.#customSpotInput = document.getElementById('tip-custom-spot');
+    this.#customSpotError = document.getElementById('tip-custom-spot-error');
     this.#tipInput = document.getElementById('tip-text');
     this.#spotError = document.getElementById('tip-spot-error');
     this.#tipError = document.getElementById('tip-text-error');
@@ -769,11 +828,45 @@ class QuietTipForm {
 
     this.#tips = this.#loadTips();
     this.#renderTips();
+    this.#syncCustomSpotField();
     this.#bindEvents();
   }
 
+  #isOtherSelected() {
+    return this.#spotInput.value === QuietTipForm.#OTHER_OPTION;
+  }
+
+  /**
+   * Conditionally reveals the Spot Name field when "Other quiet spot in Aarhus"
+   * is selected (Think-Aloud iteration from Participant 4).
+   */
+  #syncCustomSpotField() {
+    if (!this.#customSpotField || !this.#customSpotInput) return;
+    const showCustom = this.#isOtherSelected();
+    this.#customSpotField.hidden = !showCustom;
+    this.#customSpotInput.required = showCustom;
+
+    if (!showCustom) {
+      this.#customSpotInput.value = '';
+      this.#customSpotInput.classList.remove('is-invalid');
+      if (this.#customSpotError) this.#customSpotError.textContent = '';
+    }
+  }
+
   #bindEvents() {
-    this.#spotInput.addEventListener('change', () => this.#validateSpot());
+    this.#spotInput.addEventListener('change', () => {
+      this.#syncCustomSpotField();
+      this.#validateSpot();
+    });
+
+    if (this.#customSpotInput) {
+      this.#customSpotInput.addEventListener('input', () => {
+        if (this.#customSpotInput.classList.contains('is-invalid')) {
+          this.#validateCustomSpot();
+        }
+      });
+    }
+
     this.#tipInput.addEventListener('input', () => {
       if (this.#tipInput.classList.contains('is-invalid')) {
         this.#validateTip();
@@ -783,20 +876,27 @@ class QuietTipForm {
     this.#form.addEventListener('submit', (event) => {
       event.preventDefault();
       const spotOk = this.#validateSpot();
+      const customOk = this.#validateCustomSpot();
       const tipOk = this.#validateTip();
 
-      if (!spotOk || !tipOk) {
+      if (!spotOk || !customOk || !tipOk) {
         this.#statusEl.textContent = '';
         if (!spotOk) {
           this.#spotInput.focus();
+        } else if (!customOk && this.#customSpotInput) {
+          this.#customSpotInput.focus();
         } else {
           this.#tipInput.focus();
         }
         return;
       }
 
+      const resolvedSpot = this.#isOtherSelected() && this.#customSpotInput
+        ? this.#customSpotInput.value.trim()
+        : this.#spotInput.value;
+
       const newTip = {
-        spot: this.#spotInput.value,
+        spot: resolvedSpot,
         text: this.#tipInput.value.trim()
       };
 
@@ -806,9 +906,10 @@ class QuietTipForm {
       this.#renderTips();
 
       this.#form.reset();
+      this.#syncCustomSpotField();
       this.#spotInput.classList.remove('is-invalid');
       this.#tipInput.classList.remove('is-invalid');
-      this.#statusEl.textContent = 'Thank you! Your study tip is now listed below.';
+      this.#statusEl.textContent = 'Saved locally in your browser and added to Recent Student Tips below.';
     });
   }
 
@@ -816,6 +917,16 @@ class QuietTipForm {
     const valid = Boolean(this.#spotInput.value);
     this.#spotInput.classList.toggle('is-invalid', !valid);
     this.#spotError.textContent = valid ? '' : 'Please choose a study spot from the list.';
+    return valid;
+  }
+
+  #validateCustomSpot() {
+    if (!this.#isOtherSelected() || !this.#customSpotInput) return true;
+    const valid = this.#customSpotInput.value.trim().length >= 3;
+    this.#customSpotInput.classList.toggle('is-invalid', !valid);
+    if (this.#customSpotError) {
+      this.#customSpotError.textContent = valid ? '' : 'Please enter the name of your quiet study spot (at least 3 characters).';
+    }
     return valid;
   }
 

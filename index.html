@@ -20,9 +20,9 @@
       <a class="brand-logo" href="index.html">StillAarhus</a>
 
       <nav class="desktop-nav" aria-label="Main navigation">
-        <a class="nav-link is-active" href="index.html" aria-current="page">Hidden Spots</a>
-        <a class="nav-link" href="lynfabrikken.html">LYNfabrikken</a>
+        <a class="nav-link is-active" href="#hidden-spots" aria-current="page">Hidden Spots</a>
         <a class="nav-link" href="folkestedet.html">Folkestedet</a>
+        <a class="nav-link" href="lynfabrikken.html">LYNfabrikken</a>
         <a class="nav-link" href="loves.html">Løve's</a>
         <a class="btn btn--primary btn--nav" href="#calm-studio">Calm Studio</a>
       </nav>
@@ -44,9 +44,9 @@
       </div>
 
       <nav class="mobile-drawer__nav" aria-label="Mobile menu links">
-        <a class="drawer-link is-active" href="index.html" aria-current="page">
+        <a class="drawer-link is-active" href="#hidden-spots" aria-current="page">
           <span class="drawer-link__title">Hidden Spots</span>
-          <span class="drawer-link__sub">Frontpage &amp; Spot Filter</span>
+          <span class="drawer-link__sub">Jump to Spot Filter &amp; Cards</span>
         </a>
         <a class="drawer-link" href="folkestedet.html">
           <span class="drawer-link__title">Folkestedet</span>
@@ -110,48 +110,62 @@
         <div class="filter-bar" role="group" aria-label="Filter study spots by needs">
           <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">All Spots</button>
           <button type="button" class="filter-chip" data-filter="free" aria-pressed="false">Free (0 DKK)</button>
-          <button type="button" class="filter-chip" data-filter="outlets" aria-pressed="false">Guaranteed Outlets</button>
-          <button type="button" class="filter-chip" data-filter="big-tables" aria-pressed="false">Big Tables</button>
-          <button type="button" class="filter-chip" data-filter="laptop-friendly" aria-pressed="false">Laptop-Friendly 3h+</button>
-          <button type="button" class="filter-chip" data-filter="hidden" aria-pressed="false">Hidden from Crowds</button>
+          <button type="button" class="filter-chip" data-filter="outlets-tables" aria-pressed="false">Outlets &amp; Big Tables</button>
+          <button type="button" class="filter-chip" data-filter="cozy-quiet" aria-pressed="false">Cozy &amp; Quiet</button>
         </div>
 
         <div class="spots-grid" id="spots-grid">
           <!-- Spot Card 1: Folkestedet -->
-          <article class="spot-card" data-spot="folkestedet" data-tags="free outlets big-tables laptop-friendly hidden">
+          <article class="spot-card" data-spot="folkestedet" data-tags="free outlets-tables cozy-quiet">
             <div class="spot-card__media">
               <img src="images/folkestedet-desktop.jpg" alt="Sunlit wooden study table in Room 0.6 at Folkestedet with warm natural window light" width="1200" height="675">
             </div>
             <div class="spot-card__body">
               <p class="spot-card__tag">0 DKK &middot; Free Oasis</p>
               <h3>Folkestedet</h3>
+              <p class="spot-card__location">Aarhus Riverfront &middot; Carl Blochs Gade 28</p>
               <p class="spot-card__meta">Noise 2/5 &middot; Public Wi-Fi &middot; Quiet 09:00&ndash;12:00</p>
+              <ul class="spot-badges" aria-label="Folkestedet highlights">
+                <li>Free (0 DKK)</li>
+                <li>Outlets &amp; Big Tables</li>
+                <li>Cozy &amp; Quiet</li>
+              </ul>
               <a class="btn btn--card" href="folkestedet.html">Explore Folkestedet</a>
             </div>
           </article>
 
           <!-- Spot Card 2: LYNfabrikken -->
-          <article class="spot-card" data-spot="lynfabrikken" data-tags="outlets big-tables laptop-friendly">
+          <article class="spot-card" data-spot="lynfabrikken" data-tags="outlets-tables">
             <div class="spot-card__media">
               <img src="images/lynfabrikken-desktop.jpg" alt="Bright converted factory loft with long shared tables and industrial windows at LYNfabrikken" width="1200" height="675">
             </div>
             <div class="spot-card__body">
               <p class="spot-card__tag">Budget &middot; Rooftop Loft</p>
               <h3>LYNfabrikken</h3>
+              <p class="spot-card__location">Aarhus C Courtyard &middot; Vestergade 49B</p>
               <p class="spot-card__meta">Noise 3/5 &middot; Free Wi-Fi &middot; Quiet 09:00&ndash;11:30</p>
+              <ul class="spot-badges" aria-label="LYNfabrikken highlights">
+                <li>Outlets &amp; Big Tables</li>
+                <li>Laptop 3h+</li>
+              </ul>
               <a class="btn btn--card" href="lynfabrikken.html">Explore LYNfabrikken</a>
             </div>
           </article>
 
           <!-- Spot Card 3: Løve's Bog- og Vincafé -->
-          <article class="spot-card" data-spot="loves" data-tags="hidden">
+          <article class="spot-card" data-spot="loves" data-tags="cozy-quiet">
             <div class="spot-card__media">
               <img src="images/loves-desktop.jpg" alt="Cozy wooden bookshelves, warm lighting, and vintage reading tables inside Løve's Bog- og Vincafé" width="1200" height="675">
             </div>
             <div class="spot-card__body">
               <p class="spot-card__tag">Cozy &middot; Bookshop Café</p>
               <h3>Løve's Bog- og Vincafé</h3>
+              <p class="spot-card__location">Latin Quarter &middot; Nørregade 32</p>
               <p class="spot-card__meta">Noise 2/5 &middot; Warm Lighting &middot; Quiet 10:00&ndash;13:00</p>
+              <ul class="spot-badges" aria-label="Løve's highlights">
+                <li>Cozy &amp; Quiet</li>
+                <li>Warm Lighting</li>
+              </ul>
               <a class="btn btn--card" href="loves.html">Explore Løve's</a>
             </div>
           </article>
@@ -217,24 +231,35 @@
                 <button type="button" class="btn btn--outline" id="timer-reset-btn">Reset</button>
               </div>
 
-              <div class="audio-bar" role="group" aria-label="Calm ambient soundscape">
-                <button type="button" class="audio-pill is-active" data-sound="off" aria-pressed="true">Off</button>
-                <button type="button" class="audio-pill" data-sound="rain" aria-pressed="false">Soft Rain</button>
-                <button type="button" class="audio-pill" data-sound="brown" aria-pressed="false">Brown Noise</button>
-                <span class="audio-status" id="audio-status" aria-live="polite"></span>
+              <div class="audio-section">
+                <div class="audio-bar" role="group" aria-label="Calm ambient soundscape">
+                  <button type="button" class="audio-pill is-active" data-sound="off" aria-pressed="true">Off</button>
+                  <button type="button" class="audio-pill" data-sound="rain" aria-pressed="false">Soft Rain</button>
+                  <button type="button" class="audio-pill" data-sound="brown" aria-pressed="false">Brown Noise</button>
+                </div>
+                <div class="audio-volume-row">
+                  <label class="audio-volume-label" for="audio-volume">Volume</label>
+                  <input class="volume-slider" type="range" id="audio-volume" min="0" max="100" value="55" aria-label="Ambient sound volume">
+                  <span class="audio-headphones-cue">Best with headphones</span>
+                </div>
+                <p class="audio-status" id="audio-status" aria-live="polite"></p>
               </div>
 
               <div class="tasks-block">
                 <div class="tasks-block__head">
                   <h4>Top 3 Session Tasks</h4>
-                  <span class="tasks-count" id="tasks-count">2 / 3</span>
+                  <div class="tasks-meta">
+                    <span class="tasks-count" id="tasks-count">0 / 3</span>
+                    <button type="button" class="tasks-clear-btn" id="clear-tasks-btn" hidden>Clear all</button>
+                  </div>
                 </div>
 
+                <p class="tasks-empty-hint" id="tasks-empty-hint">Start fresh: add up to 3 focused priorities for this study sprint.</p>
                 <ul class="task-list" id="task-list"></ul>
 
                 <div class="task-input-row">
                   <label class="sr-only" for="task-input">Add a session task</label>
-                  <input class="text-input" type="text" id="task-input" placeholder="Add a session task" maxlength="80">
+                  <input class="text-input" type="text" id="task-input" placeholder="e.g., Review chapter 4 flashcards" maxlength="80">
                   <button type="button" class="btn btn--outline btn--compact" id="add-task-btn">Add</button>
                 </div>
                 <p class="task-feedback" id="task-feedback" aria-live="polite"></p>
@@ -254,7 +279,7 @@
             <p class="guide-card__num">01</p>
             <h3>Leave the Dorm</h3>
             <p>
-              Shared kitchens and crowded dorm hallways blur rest with exam deadlines. Stepping into a peaceful environment gives your tired directed attention space to recover (Kaplan, 1995).
+              Shared kitchens and crowded dorm hallways blur rest with exam deadlines. Stepping into a peaceful environment gives your tired directed attention space to recover (Attention Restoration Theory &mdash; Kaplan, 1995).
             </p>
           </article>
 
@@ -297,6 +322,12 @@
               <p class="field-error" id="tip-spot-error" aria-live="polite"></p>
             </div>
 
+            <div class="form-field" id="custom-spot-field" hidden>
+              <label for="tip-custom-spot">Spot Name</label>
+              <input class="text-input" type="text" id="tip-custom-spot" name="customSpot" maxlength="60" placeholder="e.g., Godsbanen Reading Corner">
+              <p class="field-error" id="tip-custom-spot-error" aria-live="polite"></p>
+            </div>
+
             <div class="form-field">
               <label for="tip-text">Tip</label>
               <textarea class="textarea-input" id="tip-text" name="tip" rows="4" required minlength="10" maxlength="280" placeholder="What makes it a good study spot?"></textarea>
@@ -325,9 +356,9 @@
         <span aria-hidden="true">&middot;</span>
         <a href="#hidden-spots">Hidden Spots</a>
         <span aria-hidden="true">&middot;</span>
-        <a href="lynfabrikken.html">LYNfabrikken</a>
-        <span aria-hidden="true">&middot;</span>
         <a href="folkestedet.html">Folkestedet</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="lynfabrikken.html">LYNfabrikken</a>
         <span aria-hidden="true">&middot;</span>
         <a href="loves.html">Løve's</a>
         <span aria-hidden="true">&middot;</span>
